@@ -400,11 +400,14 @@ document.documentElement.classList.add("animate-ready");
 const certCountEl = document.getElementById("certificateCount");
 if (certCountEl) certCountEl.textContent = certificates.length;
 
-const fileUrl = (file) => certificateBase + file;
+const fileUrl = (file, index) => {
+  const image = document.querySelector(`.cert-card[data-index="${index}"] .cert-media img`);
+  return image ? image.currentSrc || image.src : certificateBase + file;
+};
 const isPdf = (file) => file.toLowerCase().endsWith(".pdf");
 
 function openCertificate(cert) {
-  const url = fileUrl(cert.file);
+  const url = fileUrl(cert.file, certificates.indexOf(cert));
   document.getElementById("modalMeta").textContent = `${cert.issuer} | ${cert.category} | ${cert.level}`;
   document.getElementById("modalTitle").textContent = cert.title;
   document.getElementById("modalDesc").textContent = cert.description;
@@ -492,21 +495,6 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeCertificate();
 });
 
-const navToggle = document.querySelector(".nav-toggle");
-const navLinks = document.getElementById("navLinks");
-
-navToggle.addEventListener("click", (event) => {
-  const open = navLinks.classList.toggle("open");
-  event.currentTarget.setAttribute("aria-expanded", String(open));
-});
-
-document.querySelectorAll(".nav-links a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    navToggle.setAttribute("aria-expanded", "false");
-  });
-});
-
 document.getElementById("questionForm").addEventListener("submit", (event) => {
   event.preventDefault();
   const name = document.getElementById("senderName").value.trim() || "Portfolio visitor";
@@ -576,7 +564,7 @@ function drawSpace() {
 
     ctx.beginPath();
     ctx.arc(p.x, p.y, 1.4 * p.z, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(39,216,255,${0.22 + p.z * 0.18})`;
+    ctx.fillStyle = `rgba(183,215,232,${0.14 + p.z * 0.12})`;
     ctx.fill();
 
     for (let j = index + 1; j < particles.length; j++) {

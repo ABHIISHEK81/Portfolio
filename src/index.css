@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+.app-nav-inner {
+  min-height: 76px;
+}
+
+.app-nav-links {
+  scrollbar-width: none;
+}
+
+.app-nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.app-nav-link {
+  position: relative;
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0 6px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.app-nav-link:hover,
+.app-nav-link[aria-current="page"] {
+  border-color: rgba(183, 215, 232, 0.24);
+  color: var(--mint);
+  background: rgba(183, 215, 232, 0.08);
+}
+
+.app-nav-link[aria-current="page"]::after {
+  position: absolute;
+  right: 12px;
+  bottom: 3px;
+  left: 12px;
+  height: 1px;
+  background: var(--mint);
+  content: "";
+  opacity: 0.7;
+}
+
+.app-nav-toggle {
+  display: none;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 14px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.055);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+main[data-page] {
+  min-height: calc(100vh - 76px);
+}
+
+main[data-page] > * {
+  display: none;
+}
+
+main[data-page="home"] > #home {
+  display: grid;
+}
+
+main[data-page="home"] > .proof-strip {
+  display: block;
+}
+
+main[data-page="portfolio"] > #profile,
+main[data-page="platforms"] > #profiles,
+main[data-page="skills"] > #skills,
+main[data-page="experience"] > #experience,
+main[data-page="projects"] > #projects,
+main[data-page="leadership"] > #leadership,
+main[data-page="collaborations"] > #brands,
+main[data-page="certifications"] > #certificates,
+main[data-page="recruiters"] > #founders,
+main[data-page="connect"] > #connect {
+  display: block;
+}
+
+main[data-page] > :is(#home, #profile, #profiles, #skills, #experience, #projects, #leadership, #brands, #certificates, #founders, #connect, .proof-strip) {
+  animation: page-enter 360ms ease both;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1280px) {
+  .app-nav-inner {
+    flex-wrap: wrap;
+    gap: 0 18px;
+    padding-block: 10px;
+  }
+
+  .app-nav-links {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-nav-inner {
+    min-height: 68px;
+    flex-wrap: nowrap;
+    padding-block: 0;
+  }
+
+  .app-nav-toggle {
+    display: inline-flex;
+  }
+
+  .app-nav-links {
+    position: absolute;
+    top: calc(100% + 1px);
+    right: 0;
+    left: 0;
+    z-index: 20;
+    display: none;
+    max-height: min(72vh, 560px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--line);
+    padding: 14px max(17px, calc((100% - 1160px) / 2));
+    background: rgba(7, 16, 17, 0.97);
+    backdrop-filter: blur(18px);
+  }
+
+  .app-nav-links.is-open {
+    display: grid;
+  }
+
+  .app-nav-link {
+    min-height: 44px;
+    padding-inline: 12px;
+  }
+
+  .app-nav-link[aria-current="page"]::after {
+    display: none;
+  }
+
+  main[data-page] {
+    min-height: calc(100vh - 68px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-nav-link {
+    transition: none;
+  }
+
+  main[data-page] > :is(#home, #profile, #profiles, #skills, #experience, #projects, #leadership, #brands, #certificates, #founders, #connect, .proof-strip) {
+    animation: none;
+  }
+}
